@@ -1,0 +1,258 @@
+export const MANDATORY_CATEGORIES = [
+  {
+    name: 'Machinery, Tools & Industrial Equipment',
+    slug: 'machinery-tools-industrial-equipment',
+    description:
+      'Heavy machinery, automated manufacturing lines, industrial pumps, and precision workshop tools.',
+    image: '',
+    icon: 'Cog',
+    isActive: true,
+    subcategories: [
+      { name: 'Industrial Pumps', slug: 'industrial-pumps' },
+      { name: 'Manufacturing Machines', slug: 'manufacturing-machines' },
+      { name: 'CNC Machines', slug: 'cnc-machines' },
+      { name: 'Industrial Tools', slug: 'industrial-tools' },
+      { name: 'Generators', slug: 'generators' },
+    ],
+  },
+  {
+    name: 'Electronics & Electrical Equipment',
+    slug: 'electronics-electrical-equipment',
+    description:
+      'Semiconductors, switchgear, commercial electronics, PCB assemblies, and power systems.',
+    image: '',
+    icon: 'Cpu',
+    isActive: true,
+    subcategories: [
+      { name: 'Electronic Components', slug: 'electronic-components' },
+      { name: 'Electrical Equipment', slug: 'electrical-equipment' },
+      { name: 'Computers', slug: 'computers' },
+      { name: 'Semiconductors', slug: 'semiconductors' },
+      { name: 'Industrial Electronics', slug: 'industrial-electronics' },
+    ],
+  },
+  {
+    name: 'Agriculture & Agricultural Commodities',
+    slug: 'agriculture-agricultural-commodities',
+    description:
+      'Bulk grains, certified seeds, tractors, irrigation hardware, and crop nutrition inputs.',
+    image: '',
+    icon: 'Sprout',
+    isActive: true,
+    subcategories: [
+      { name: 'Grains', slug: 'grains' },
+      { name: 'Seeds', slug: 'seeds' },
+      { name: 'Farming Equipment', slug: 'farming-equipment' },
+      { name: 'Agricultural Commodities', slug: 'agricultural-commodities' },
+      { name: 'Fertilizers', slug: 'fertilizers' },
+    ],
+  },
+  {
+    name: 'Food, Fruits & Beverages',
+    slug: 'food-fruits-beverages',
+    description:
+      'Export-grade produce, spices, processed foods, dry commodities, and bulk beverages.',
+    image: '',
+    icon: 'UtensilsCrossed',
+    isActive: true,
+    subcategories: [
+      { name: 'Fruits', slug: 'fruits' },
+      { name: 'Vegetables', slug: 'vegetables' },
+      { name: 'Spices', slug: 'spices' },
+      { name: 'Processed Food', slug: 'processed-food' },
+      { name: 'Beverages', slug: 'beverages' },
+    ],
+  },
+  {
+    name: 'Medical, Healthcare & Pharmaceuticals',
+    slug: 'medical-healthcare-pharmaceuticals',
+    description:
+      'Hospital diagnostics, surgical consumables, patient monitors, and pharmaceutical supplies.',
+    image: '',
+    icon: 'Stethoscope',
+    isActive: true,
+    subcategories: [
+      { name: 'Diagnostic Devices', slug: 'diagnostic-devices' },
+      { name: 'Surgical Consumables', slug: 'surgical-consumables' },
+      { name: 'Hospital Furniture', slug: 'hospital-furniture' },
+      { name: 'Pharmaceutical APIs', slug: 'pharmaceutical-apis' },
+      { name: 'Laboratory Equipment', slug: 'laboratory-equipment' },
+    ],
+  },
+  {
+    name: 'Automobiles & Automotive Components',
+    slug: 'automobiles-automotive-components',
+    description:
+      'OEM spare parts, braking assemblies, electrical alternators, and commercial fleet hardware.',
+    image: '',
+    icon: 'Car',
+    isActive: true,
+    subcategories: [
+      { name: 'Brake Systems', slug: 'brake-systems' },
+      { name: 'Engine Components', slug: 'engine-components' },
+      { name: 'Automotive Electrical', slug: 'automotive-electrical' },
+      { name: 'Tires & Wheels', slug: 'tires-wheels' },
+      { name: 'Commercial Vehicles', slug: 'commercial-vehicles' },
+    ],
+  },
+  {
+    name: 'Chemicals & Petrochemical Products',
+    slug: 'chemicals-petrochemical-products',
+    description:
+      'Industrial solvents, polymers, specialty coatings, resins, and petrochemical feedstocks.',
+    image: '',
+    icon: 'FlaskConical',
+    isActive: true,
+    subcategories: [
+      { name: 'Industrial Chemicals', slug: 'industrial-chemicals' },
+      { name: 'Polymers & Resins', slug: 'polymers-resins' },
+      { name: 'Coatings & Adhesives', slug: 'coatings-adhesives' },
+      { name: 'Petrochemical Feedstocks', slug: 'petrochemical-feedstocks' },
+      { name: 'Water Treatment Chemicals', slug: 'water-treatment-chemicals' },
+    ],
+  },
+  {
+    name: 'Metals, Minerals & Raw Materials',
+    slug: 'metals-minerals-raw-materials',
+    description:
+      'Structural steel, aluminum extrusions, copper cathodes, industrial ores, and alloys.',
+    image: '',
+    icon: 'Layers',
+    isActive: true,
+    subcategories: [
+      { name: 'Steel & Iron', slug: 'steel-iron' },
+      { name: 'Aluminum Products', slug: 'aluminum-products' },
+      { name: 'Copper & Alloys', slug: 'copper-alloys' },
+      { name: 'Industrial Minerals', slug: 'industrial-minerals' },
+      { name: 'Raw Plastics & Rubber', slug: 'raw-plastics-rubber' },
+    ],
+  },
+  {
+    name: 'Textiles, Apparel & Garments',
+    slug: 'textiles-apparel-garments',
+    description:
+      'Woven fabrics, cotton yarn, corporate uniforms, ready-made garments, and technical textiles.',
+    image: '',
+    icon: 'Shirt',
+    isActive: true,
+    subcategories: [
+      { name: 'Fabrics & Yarns', slug: 'fabrics-yarns' },
+      { name: 'Ready-Made Garments', slug: 'ready-made-garments' },
+      { name: 'Home Textiles', slug: 'home-textiles' },
+      { name: 'Workwear & Uniforms', slug: 'workwear-uniforms' },
+      { name: 'Leather & Footwear', slug: 'leather-footwear' },
+    ],
+  },
+  {
+    name: 'Furniture, Home & Interior Products',
+    slug: 'furniture-home-interior-products',
+    description:
+      'Commercial office furnishings, hospitality interiors, architectural lighting, and decor.',
+    image: '',
+    icon: 'Armchair',
+    isActive: true,
+    subcategories: [
+      { name: 'Office Furniture', slug: 'office-furniture' },
+      { name: 'Hotel & Hospitality', slug: 'hotel-hospitality' },
+      { name: 'Home Furnishings', slug: 'home-furnishings' },
+      { name: 'Lighting Fixtures', slug: 'lighting-fixtures' },
+      { name: 'Kitchen & Bath', slug: 'kitchen-bath' },
+    ],
+  },
+  {
+    name: 'Construction & Building Materials',
+    slug: 'construction-building-materials',
+    description:
+      'Cement, ceramic tiles, structural glass, HVAC fittings, and infrastructure hardware.',
+    image: '',
+    icon: 'HardHat',
+    isActive: true,
+    subcategories: [
+      { name: 'Cement & Aggregates', slug: 'cement-aggregates' },
+      { name: 'Tiles & Flooring', slug: 'tiles-flooring' },
+      { name: 'Pipes & Fittings', slug: 'pipes-fittings' },
+      { name: 'Architectural Glass', slug: 'architectural-glass' },
+      { name: 'HVAC Systems', slug: 'hvac-systems' },
+    ],
+  },
+  {
+    name: 'Packaging & Paper Products',
+    slug: 'packaging-paper-products',
+    description:
+      'Corrugated export cartons, kraft paper rolls, flexible pouches, and palletizing supplies.',
+    image: '',
+    icon: 'Package',
+    isActive: true,
+    subcategories: [
+      { name: 'Corrugated Boxes', slug: 'corrugated-boxes' },
+      { name: 'Flexible Packaging', slug: 'flexible-packaging' },
+      { name: 'Paper & Board', slug: 'paper-board' },
+      { name: 'Industrial Containers', slug: 'industrial-containers' },
+      { name: 'Labels & Printing', slug: 'labels-printing' },
+    ],
+  },
+  {
+    name: 'Consumer Goods & General Merchandise',
+    slug: 'consumer-goods-general-merchandise',
+    description:
+      'Retail-ready household goods, personal care items, appliances, and wholesale merchandise.',
+    image: '',
+    icon: 'ShoppingBag',
+    isActive: true,
+    subcategories: [
+      { name: 'Home Appliances', slug: 'home-appliances' },
+      { name: 'Personal Care', slug: 'personal-care' },
+      { name: 'Cleaning Supplies', slug: 'cleaning-supplies' },
+      { name: 'Kitchenware', slug: 'kitchenware' },
+      { name: 'Retail Merchandise', slug: 'retail-merchandise' },
+    ],
+  },
+  {
+    name: 'Renewable Energy & Power Equipment',
+    slug: 'renewable-energy-power-equipment',
+    description:
+      'Solar panels, grid-tie inverters, lithium storage systems, and wind turbine components.',
+    image: '',
+    icon: 'Sun',
+    isActive: true,
+    subcategories: [
+      { name: 'Solar Panels', slug: 'solar-panels' },
+      { name: 'Solar Inverters', slug: 'solar-inverters' },
+      { name: 'Energy Storage Systems', slug: 'energy-storage-systems' },
+      { name: 'Wind Energy Parts', slug: 'wind-energy-parts' },
+      { name: 'EV Charging Equipment', slug: 'ev-charging-equipment' },
+    ],
+  },
+  {
+    name: 'Safety & Protective Equipment',
+    slug: 'safety-protective-equipment',
+    description:
+      'Personal protective gear, industrial helmets, fire suppression systems, and site sensors.',
+    image: '',
+    icon: 'ShieldCheck',
+    isActive: true,
+    subcategories: [
+      { name: 'PPE & Gloves', slug: 'ppe-gloves' },
+      { name: 'Safety Helmets & Footwear', slug: 'safety-helmets-footwear' },
+      { name: 'Fire Safety Equipment', slug: 'fire-safety-equipment' },
+      { name: 'Gas & Hazard Detectors', slug: 'gas-hazard-detectors' },
+      { name: 'Fall Protection', slug: 'fall-protection' },
+    ],
+  },
+  {
+    name: 'Marine, Shipping & Logistics Equipment',
+    slug: 'marine-shipping-logistics-equipment',
+    description:
+      'Container handling gear, marine propulsion parts, warehouse racking, and cargo securing.',
+    image: '',
+    icon: 'Ship',
+    isActive: true,
+    subcategories: [
+      { name: 'Shipping Containers', slug: 'shipping-containers' },
+      { name: 'Forklifts & Material Handling', slug: 'forklifts-material-handling' },
+      { name: 'Warehouse Racking', slug: 'warehouse-racking' },
+      { name: 'Marine Engine Parts', slug: 'marine-engine-parts' },
+      { name: 'Cargo Securing Gear', slug: 'cargo-securing-gear' },
+    ],
+  },
+];
