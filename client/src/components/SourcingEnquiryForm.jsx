@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
   FileText,
   Loader2,
+  Lock,
   X,
 } from 'lucide-react';
 import { submitEnquiryApi } from '../services/marketplaceService';
@@ -26,10 +28,12 @@ function SourcingEnquiryForm({
   initialSupplierName = '',
   initialSupplierId = '',
   initialDestination = '',
+  user = null,
+  onOpenAuth,
 }) {
   const [formData, setFormData] = useState({
-    buyerName: '',
-    buyerEmail: '',
+    buyerName: user?.name || '',
+    buyerEmail: user?.email || '',
     buyerCompany: '',
     buyerPhone: '',
     enquiryType,
@@ -49,8 +53,8 @@ function SourcingEnquiryForm({
       setError(null);
       setSavedEnquiry(null);
       setFormData({
-        buyerName: '',
-        buyerEmail: '',
+        buyerName: user?.name || '',
+        buyerEmail: user?.email || '',
         buyerCompany: '',
         buyerPhone: '',
         enquiryType: enquiryType || 'sourcing',
@@ -68,9 +72,12 @@ function SourcingEnquiryForm({
     initialProductName,
     initialSupplierName,
     initialDestination,
+    user,
   ]);
 
   if (!isOpen) return null;
+
+  const isBuyer = user?.role === 'buyer';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -138,7 +145,40 @@ function SourcingEnquiryForm({
           </div>
         </div>
 
-        {savedEnquiry ? (
+        {!isBuyer ? (
+          <div className="mt-6 rounded-xl border border-neon-border bg-neon-surface p-5 text-center">
+            <Lock className="mx-auto h-9 w-9 text-neon-orange" />
+            <h3 className="mt-3 text-base font-bold text-neon-navy">
+              Buyer Account Required
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-neon-slate">
+              {user
+                ? `You are signed in as a ${user.role}. Only buyer accounts can submit sourcing enquiries.`
+                : 'Sign in with a buyer account to submit enquiries and track supplier responses.'}
+            </p>
+            <div className="mt-4 flex justify-center gap-2">
+              {!user && onOpenAuth && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenAuth('signin');
+                  }}
+                  className="cursor-pointer rounded-lg bg-neon-orange px-4 py-2 text-xs font-semibold text-white hover:bg-neon-orange-dark"
+                >
+                  Sign In as Buyer
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-lg border border-neon-border bg-white px-4 py-2 text-xs font-semibold text-neon-navy hover:bg-neon-muted"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        ) : savedEnquiry ? (
           <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
             <h3 className="mt-3 text-base font-bold text-neon-navy">
@@ -148,17 +188,26 @@ function SourcingEnquiryForm({
               Your {formData.enquiryType} enquiry has been recorded in MongoDB
               with status{' '}
               <span className="font-semibold text-neon-navy">
-                {savedEnquiry.status || 'submitted'}
+                {savedEnquiry.status || 'pending'}
               </span>
               .
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-4 cursor-pointer rounded-lg bg-neon-navy px-5 py-2 text-xs font-semibold text-white hover:bg-neon-navy-light"
-            >
-              Close
-            </button>
+            <div className="mt-4 flex justify-center gap-2">
+              <Link
+                to="/enquiries"
+                onClick={onClose}
+                className="inline-flex items-center justify-center rounded-lg bg-neon-orange px-4 py-2 text-xs font-semibold text-white hover:bg-neon-orange-dark"
+              >
+                View My Enquiries
+              </Link>
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-lg bg-neon-navy px-5 py-2 text-xs font-semibold text-white hover:bg-neon-navy-light"
+              >
+                Close
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">

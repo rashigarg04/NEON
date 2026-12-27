@@ -226,7 +226,7 @@ function getMongoProductModel() {
 function normalizeMongoRecord(doc) {
   return {
     id: String(doc._id || doc.id),
-    name: doc.name || 'Unnamed Product',
+    name: doc.productName || doc.name || 'Unnamed Product',
     category: doc.category || 'Uncategorized',
     keywords: Array.isArray(doc.keywords) ? doc.keywords : [],
     description: doc.description || '',
@@ -285,6 +285,7 @@ export async function searchProducts({
     if (trimmedQuery) {
       const rx = new RegExp(escapeRegex(trimmedQuery), 'i');
       filter.$or = [
+        { productName: rx },
         { name: rx },
         { category: rx },
         { keywords: rx },

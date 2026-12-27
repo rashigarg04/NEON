@@ -134,22 +134,37 @@ export async function getRecommendedProducts(query = {}) {
       .join(' ')
       .toLowerCase();
 
+    const reasons = [];
     if (requestedCategory && catLower.includes(requestedCategory)) {
       score += 5;
+      reasons.push(`Matches ${product.category}`);
     }
     if (requestedSubcategory && subLower.includes(requestedSubcategory)) {
       score += 4;
+      reasons.push(`Similar subcategory (${product.subcategory})`);
     }
-    for (const kw of keywordTokens) {
-      if (textPool.includes(kw)) score += 2;
+    const matchedKeywords = keywordTokens.filter((kw) => textPool.includes(kw));
+    if (matchedKeywords.length > 0) {
+      score += matchedKeywords.length * 2;
+      reasons.push(`Related specs (${matchedKeywords.slice(0, 2).join(', ')})`);
     }
-    for (const hist of historyTokens) {
-      if (textPool.includes(hist)) score += 2;
+    const matchedHistory = historyTokens.filter((hist) => textPool.includes(hist));
+    if (matchedHistory.length > 0) {
+      score += matchedHistory.length * 2;
+      reasons.push(`Based on your recent search "${matchedHistory[0]}"`);
     }
     if (!hasContext && product.featured) {
       score += 1;
+      reasons.push('Highlighted marketplace listing');
     }
-    return { product, score };
+    const recommendationReason =
+      reasons.length > 0
+        ? reasons.slice(0, 2).join(' · ')
+        : `Published in ${product.category}`;
+    return {
+      product: { ...product, recommendationReason },
+      score,
+    };
   });
 
   scored.sort((a, b) => {

@@ -2,6 +2,8 @@ import mongoose from 'mongoose';
 
 const enquirySchema = new mongoose.Schema(
   {
+    // Set only from the sign-in cookie, never from the form.
+buyer: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     buyerName: {
       type: String,
       required: true,
@@ -75,10 +77,13 @@ const enquirySchema = new mongoose.Schema(
       trim: true,
     },
     status: {
-      type: String,
-      enum: ['submitted', 'under_review', 'quoted', 'closed'],
-      default: 'submitted',
-    },
+  type: String,
+  // The last three are old values, kept so earlier records stay valid.
+  enum: ['pending', 'responded', 'accepted', 'closed', 'submitted', 'under_review', 'quoted'],
+  default: 'pending',
+},
+responses: [{ _id: false, message: String, at: Date }],
+history: [{ _id: false, status: String, at: Date }],
     submittedAt: {
       type: Date,
       default: Date.now,

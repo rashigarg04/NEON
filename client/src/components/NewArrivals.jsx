@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Clock, Info, Loader2 } from 'lucide-react';
+import { Clock, Info } from 'lucide-react';
 import ProductSectionHeader from './ProductSectionHeader';
 import ProductCard from './ProductCard';
+import ProductGridSkeleton from './ProductGridSkeleton';
 import { fetchNewArrivalsApi } from '../services/productShowcaseService';
 
 function NewArrivals({ onViewDetails, onRequestQuote, onCategoryClick }) {
@@ -78,10 +79,7 @@ function NewArrivals({ onViewDetails, onRequestQuote, onCategoryClick }) {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-12 text-xs text-neon-slate">
-          <Loader2 className="h-5 w-5 animate-spin text-neon-orange" />
-          Loading new arrivals...
-        </div>
+        <ProductGridSkeleton count={4} />
       ) : error ? (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
           {error}

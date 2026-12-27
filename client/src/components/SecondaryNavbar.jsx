@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import useJumpToSection from '../hooks/useJumpToSection';
 import {
   Building2,
   ChevronDown,
@@ -36,14 +37,13 @@ function SecondaryNavbar({
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
+  const jumpToSection = useJumpToSection();
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    setOpenMenu(null);
-  };
+const scrollToSection = (sectionId) => {
+  jumpToSection(sectionId);
+  setOpenMenu(null);
+};
+
 
   return (
     <div

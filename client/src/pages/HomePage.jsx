@@ -72,7 +72,7 @@ const PLATFORM_PILLARS = [
 ];
 
 function HomePage() {
-  const { activeTab, setActiveTab, searchQuery, setSearchQuery, openQuote } =
+  const { activeTab, setActiveTab, searchQuery, setSearchQuery, openQuote, openAuth, user } =
     useOutletContext();
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [activeCategoryObj, setActiveCategoryObj] = useState(null);
@@ -533,6 +533,8 @@ function HomePage() {
         initialSupplierName={enquiryModal.supplierName}
         initialSupplierId={enquiryModal.supplierId}
         initialDestination={enquiryModal.destination}
+        user={user}
+        onOpenAuth={openAuth}
       />
     </div>
   );

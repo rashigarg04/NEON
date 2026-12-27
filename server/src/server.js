@@ -4,6 +4,8 @@ import { connectDatabase } from './config/db.js';
 import { seedCategories } from './services/categorySeedService.js';
 import { seedProducts } from './services/productSeedService.js';
 import { seedSuppliers } from './services/supplierSeedService.js';
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 async function startServer() {
   const dbConnected = await connectDatabase();

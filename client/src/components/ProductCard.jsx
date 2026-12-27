@@ -40,6 +40,8 @@ function ProductCard({
           <img
             src={product.imageUrl}
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         ) : (
@@ -95,6 +97,12 @@ function ProductCard({
           {product.description}
         </p>
 
+        {product.recommendationReason && (
+          <p className="mt-2 rounded-lg border border-orange-200 bg-orange-50/70 px-2.5 py-1.5 text-[11px] font-medium text-neon-orange-dark">
+            {product.recommendationReason}
+          </p>
+        )}
+
         {/* Technical Specifications Preview */}
         {Array.isArray(product.technicalSpecifications) &&
           product.technicalSpecifications.length > 0 && (
@@ -147,6 +155,9 @@ function ProductCard({
               <span className="truncate">{product.supplierName}</span>
             )}
           </div>
+          {product.supplierVerificationStatus === 'verified' && (
+  <p className="font-semibold text-emerald-700">✓ Verified supplier</p>
+)}
           {showDate && publishedDate && (
             <div className="flex items-center gap-2">
               <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Loader2 } from 'lucide-react';
 import ProductSectionHeader from './ProductSectionHeader';
 import ProductCard from './ProductCard';
+import ProductGridSkeleton from './ProductGridSkeleton';
 import { fetchCollectionProductsApi } from '../services/marketplaceService';
 
 function ProductCollection({
@@ -100,10 +100,7 @@ function ProductCollection({
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center gap-2 py-10 text-xs text-neon-slate">
-          <Loader2 className="h-5 w-5 animate-spin text-neon-orange" />
-          Loading {title.toLowerCase()}...
-        </div>
+        <ProductGridSkeleton count={4} />
       ) : error ? (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
           {error}

@@ -45,7 +45,7 @@ const supplierSchema = new mongoose.Schema(
     },
     verificationStatus: {
       type: String,
-      enum: ['verified', 'pending', 'unverified'],
+      enum: ['unverified', 'pending', 'under_review', 'verified', 'rejected'],
       default: 'unverified',
       index: true,
     },
@@ -54,6 +54,20 @@ const supplierSchema = new mongoose.Schema(
       default: '',
       trim: true,
     },
+    logoUrl: { type: String, default: '', trim: true },
+imageUrls: { type: [String], default: [] },
+businessType: { type: String, default: '', trim: true },
+yearEstablished: { type: Number, min: 1800, max: 2100 },
+owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', index: true },
+// Private review details: never include these in public responses.
+verification: {
+  registrationNumber: String,
+  contactPerson: String,
+  submittedAt: Date,
+  reviewNote: String,
+  reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  reviewedAt: Date,
+},
     isActive: {
       type: Boolean,
       default: true,

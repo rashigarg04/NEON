@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import UtilityBar from './UtilityBar';
 import SecondaryNavbar from './SecondaryNavbar';
+import useJumpToSection from '../hooks/useJumpToSection';
 import {
   CURRENCIES,
   DELIVERY_LOCATIONS,
@@ -30,12 +31,12 @@ function Navbar({
   const [selectedLanguage, setSelectedLanguage] = useState(LANGUAGES[0]);
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const jumpToSection = useJumpToSection();
 
-  const handleMobileJump = (sectionId) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+const handleMobileJump = (sectionId) => {
+  setMobileMenuOpen(false);
+  jumpToSection(sectionId);
+};
 
   return (
     <header className="sticky top-0 z-40">

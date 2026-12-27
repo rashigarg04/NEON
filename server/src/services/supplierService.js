@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import Supplier from '../models/Supplier.js';
+import { publicStatus } from '../utils/publicStatus.js';
 import { DEMO_SUPPLIERS_DATA } from '../data/suppliersData.js';
 import {
   isDbConnected,
@@ -22,8 +23,13 @@ function normalizeSupplier(doc) {
       : [],
     exportMarkets: Array.isArray(doc.exportMarkets) ? doc.exportMarkets : [],
     // Verification status comes strictly from database/record field
+    verificationStatus: publicStatus(doc),
     verificationStatus: doc.verificationStatus || 'unverified',
     verificationEvidence: doc.verificationEvidence || '',
+    logoUrl: doc.logoUrl || '',
+imageUrls: Array.isArray(doc.imageUrls) ? doc.imageUrls : [],
+businessType: doc.businessType || '',
+yearEstablished: doc.yearEstablished || null,
     isDemoData: Boolean(doc.isDemoData),
   };
 }

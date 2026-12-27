@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Box,
   Building2,
@@ -5,11 +6,13 @@ import {
   FileText,
   MapPin,
   Package,
+  Sparkles,
   Tag,
   X,
 } from 'lucide-react';
 import ProductBadge from './ProductBadge';
 import ProductSpecifications from './ProductSpecifications';
+import api from '../services/api';
 
 const AVAILABILITY_LABELS = {
   in_stock: 'In Stock',
@@ -19,6 +22,13 @@ const AVAILABILITY_LABELS = {
 };
 
 function ProductDetailModal({ product, onClose, onRequestQuote }) {
+  const [insights, setInsights] = useState(null);
+  const [loadingInsights, setLoadingInsights] = useState(false);
+
+  useEffect(() => {
+    setInsights(null);
+  }, [product?.id, product?.slug]);
+
   if (!product) return null;
 
   const title = product.productName || product.name || 'Unnamed Product';
@@ -71,6 +81,50 @@ function ProductDetailModal({ product, onClose, onRequestQuote }) {
         <p className="mt-2.5 text-sm leading-relaxed text-neon-slate">
           {product.description}
         </p>
+
+        {/* Product Insights */}
+        <div className="mt-3">
+          <button
+            type="button"
+            disabled={loadingInsights}
+            onClick={async () => {
+              if (insights) {
+                setInsights(null);
+                return;
+              }
+              setLoadingInsights(true);
+              try {
+                const res = await api.get(
+                  `/ai/insights/product/${encodeURIComponent(
+                    product.slug || product.id
+                  )}`
+                );
+                setInsights(res.data);
+              } finally {
+                setLoadingInsights(false);
+              }
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50/70 px-3 py-1.5 text-xs font-semibold text-neon-orange-dark hover:bg-orange-100"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {loadingInsights
+              ? 'Loading insights...'
+              : insights
+                ? 'Hide Product Insights'
+                : 'View Product Insights'}
+          </button>
+
+          {insights && (
+            <div className="mt-2.5 space-y-1.5 rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 text-xs text-neon-navy">
+              <p className="leading-relaxed">{insights.summary}</p>
+              {insights.missingInfo?.length > 0 && (
+                <p className="text-[11px] text-amber-800">
+                  Missing details: {insights.missingInfo.join(', ')}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Core Metadata */}
         <div className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-neon-border bg-neon-surface p-4 sm:grid-cols-2">

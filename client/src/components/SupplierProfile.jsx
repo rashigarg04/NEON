@@ -9,9 +9,11 @@ import {
   Loader2,
   MapPin,
   Package,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { fetchSupplierProductsApi } from '../services/marketplaceService';
+import api from '../services/api';
 
 function SupplierProfile({
   supplier,
@@ -21,9 +23,12 @@ function SupplierProfile({
 }) {
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
+  const [insights, setInsights] = useState(null);
+  const [loadingInsights, setLoadingInsights] = useState(false);
 
   useEffect(() => {
     if (!supplier) return;
+    setInsights(null);
     let cancelled = false;
     async function loadProducts() {
       setLoadingProducts(true);
@@ -115,6 +120,53 @@ function SupplierProfile({
         <p className="mt-4 text-sm leading-relaxed text-neon-slate">
           {supplier.profileDescription}
         </p>
+
+        {/* Supplier Insights */}
+        <div className="mt-4">
+          <button
+            type="button"
+            disabled={loadingInsights}
+            onClick={async () => {
+              if (insights) {
+                setInsights(null);
+                return;
+              }
+              setLoadingInsights(true);
+              try {
+                const res = await api.get(
+                  `/ai/insights/supplier/${encodeURIComponent(
+                    supplier.slug || supplier.id
+                  )}`
+                );
+                setInsights(res.data);
+              } finally {
+                setLoadingInsights(false);
+              }
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50/70 px-3 py-1.5 text-xs font-semibold text-neon-orange-dark hover:bg-orange-100"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {loadingInsights
+              ? 'Loading insights...'
+              : insights
+                ? 'Hide Supplier Insights'
+                : 'View Supplier Insights'}
+          </button>
+
+          {insights && (
+            <div className="mt-2.5 space-y-2 rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 text-xs text-neon-navy">
+              <p className="leading-relaxed">{insights.summary}</p>
+              <p className="font-semibold text-neon-slate">
+                {insights.verificationNote}
+              </p>
+              {insights.missingInfo?.length > 0 && (
+                <p className="text-[11px] text-amber-800">
+                  Missing profile info: {insights.missingInfo.join(', ')}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Capabilities & Export Markets */}
         <div className="mt-5 grid gap-4 rounded-xl border border-neon-border bg-neon-surface p-4 sm:grid-cols-2">
