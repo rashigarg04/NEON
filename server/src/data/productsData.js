@@ -12,6 +12,7 @@ export const DEMO_PRODUCTS_DATA = [
     productName: 'Industrial Centrifugal Water Pump (SS304)',
     slug: 'industrial-centrifugal-water-pump-ss304',
     modelNumber: 'FS-CP-15KW',
+    hsCode: '8413.70',
     description:
       'High-capacity stainless steel centrifugal pump engineered for commercial irrigation, industrial cooling lines, and municipal water transfer.',
     category: 'Machinery, Tools & Industrial Equipment',
@@ -53,6 +54,7 @@ export const DEMO_PRODUCTS_DATA = [
     productName: 'CNC 3-Axis Vertical Milling Machine',
     slug: 'cnc-3-axis-vertical-milling-machine',
     modelNumber: 'PM-VMC-1000',
+    hsCode: '8459.61',
     description:
       'Precision automated 3-axis CNC vertical milling unit suited for industrial fabrication plants, tooling workshops, and OEM prototyping.',
     category: 'Machinery, Tools & Industrial Equipment',
@@ -94,6 +96,7 @@ export const DEMO_PRODUCTS_DATA = [
     productName: 'Commercial Grid-Tie Solar Inverter 50kW',
     slug: 'commercial-grid-tie-solar-inverter-50kw',
     modelNumber: 'GT-INV-50K',
+    hsCode: '8504.40',
     description:
       'Three-phase grid-tie photovoltaic inverter engineered for commercial rooftops, warehouse installations, and utility-scale export projects.',
     category: 'Renewable Energy & Power Equipment',
@@ -258,6 +261,7 @@ export const DEMO_PRODUCTS_DATA = [
     productName: 'Digital Multi-Parameter Patient Monitor',
     slug: 'digital-multi-parameter-patient-monitor',
     modelNumber: 'MC-PM-1200',
+    hsCode: '9018.19',
     description:
       'Portable hospital-grade diagnostic monitor supporting ECG, SpO2, NIBP, and temperature telemetry for institutional procurement.',
     category: 'Medical, Healthcare & Pharmaceuticals',

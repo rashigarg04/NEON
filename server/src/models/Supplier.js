@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { addressSchema } from './Address.js';
 
 const supplierSchema = new mongoose.Schema(
   {
@@ -30,6 +31,11 @@ const supplierSchema = new mongoose.Schema(
       type: String,
       default: '',
       trim: true,
+    },
+    businessAddress: {
+      type: addressSchema,
+      select: false,
+      default: undefined,
     },
     manufacturingCapabilities: {
       type: [String],
@@ -81,6 +87,8 @@ verification: {
     timestamps: true,
   }
 );
+
+supplierSchema.index({ isActive: 1, verificationStatus: 1 });
 
 const Supplier =
   mongoose.models.Supplier || mongoose.model('Supplier', supplierSchema);

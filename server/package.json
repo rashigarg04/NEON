@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "test": "node --test src/test/*.js",
     "seed:categories": "node src/utils/seedCategories.js",
     "seed:products": "node src/utils/seedProducts.js"
   },

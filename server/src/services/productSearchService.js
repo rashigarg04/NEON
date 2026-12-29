@@ -55,6 +55,7 @@ const REFERENCE_CATALOG = [
   {
     id: 'ref-ind-001',
     name: 'Industrial Centrifugal Water Pump',
+    hsCode: '8413.70',
     category: 'Industrial Machinery',
     keywords: ['water pump', 'centrifugal', 'industrial', 'fluid handling', 'dubai'],
     description:
@@ -227,6 +228,7 @@ function normalizeMongoRecord(doc) {
   return {
     id: String(doc._id || doc.id),
     name: doc.productName || doc.name || 'Unnamed Product',
+    hsCode: doc.hsCode || '',
     category: doc.category || 'Uncategorized',
     keywords: Array.isArray(doc.keywords) ? doc.keywords : [],
     description: doc.description || '',
@@ -245,6 +247,7 @@ function normalizeMongoRecord(doc) {
 function matchesText(record, term) {
   const haystack = [
     record.name,
+    record.hsCode || '',
     record.category,
     ...(record.keywords || []),
     record.description,
@@ -262,12 +265,14 @@ export async function searchProducts({
   q = '',
   category = '',
   location = '',
+  hsCode = '',
   keywords = [],
   limit = 20,
 } = {}) {
   const trimmedQuery = String(q).trim();
   const trimmedCategory = String(category).trim();
   const trimmedLocation = String(location).trim();
+  const trimmedHsCode = String(hsCode).trim();
   const cleanKeywords = Array.isArray(keywords)
     ? keywords.map((k) => String(k).trim().toLowerCase()).filter(Boolean)
     : [];
@@ -282,11 +287,15 @@ export async function searchProducts({
     if (trimmedLocation) {
       filter.countryOfOrigin = new RegExp(escapeRegex(trimmedLocation), 'i');
     }
+    if (trimmedHsCode) {
+      filter.hsCode = new RegExp(escapeRegex(trimmedHsCode), 'i');
+    }
     if (trimmedQuery) {
       const rx = new RegExp(escapeRegex(trimmedQuery), 'i');
       filter.$or = [
         { productName: rx },
         { name: rx },
+        { hsCode: rx },
         { category: rx },
         { keywords: rx },
         { description: rx },
@@ -314,6 +323,13 @@ export async function searchProducts({
   if (trimmedCategory) {
     filtered = filtered.filter((item) =>
       matchesCategory(item.category, trimmedCategory)
+    );
+  }
+
+  if (trimmedHsCode) {
+    const hsLower = trimmedHsCode.toLowerCase();
+    filtered = filtered.filter((item) =>
+      String(item.hsCode || '').toLowerCase().includes(hsLower)
     );
   }
 

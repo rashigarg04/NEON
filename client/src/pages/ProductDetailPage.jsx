@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useOutletContext, useParams } from 'react-router-dom';
 import SourcingEnquiryForm from '../components/SourcingEnquiryForm';
 import { fetchProductByIdApi } from '../services/productShowcaseService';
 import { fetchSupplierByIdApi } from '../services/marketplaceService';
@@ -35,6 +35,7 @@ function List({ title, items }) {
 
 export default function ProductDetailPage() {
   const { id } = useParams();
+  const { user, openAuth } = useOutletContext() || {};
   const [state, setState] = useState({ loading: true });
   const [imageIndex, setImageIndex] = useState(0);
   const [enquiring, setEnquiring] = useState(false);
@@ -157,6 +158,8 @@ export default function ProductDetailPage() {
           initialProductId={product.id}
           initialSupplierName={product.supplierName}
           initialSupplierId={product.supplierId || ''}
+          user={user}
+          onOpenAuth={openAuth}
         />
       )}
     </div>

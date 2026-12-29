@@ -23,6 +23,9 @@ import ProductDetailModal from '../components/ProductDetailModal';
 import SupplierProfile from '../components/SupplierProfile';
 import SourcingEnquiryForm from '../components/SourcingEnquiryForm';
 import StatusCard from '../components/StatusCard';
+import BuyerDiscoveryLists from '../components/BuyerDiscoveryLists';
+import TradeInfoAndTrustSections from '../components/TradeInfoAndTrustSections';
+import useBuyerLists from '../hooks/useBuyerLists';
 import { useHealthCheck } from '../hooks/useHealthCheck';
 import {
   aiSearchApi,
@@ -72,8 +75,18 @@ const PLATFORM_PILLARS = [
 ];
 
 function HomePage() {
-  const { activeTab, setActiveTab, searchQuery, setSearchQuery, openQuote, openAuth, user } =
-    useOutletContext();
+  const {
+    activeTab,
+    setActiveTab,
+    searchQuery,
+    setSearchQuery,
+    openQuote,
+    openAuth,
+    user,
+    selectedLanguage,
+    selectedCurrency,
+    ratesData,
+  } = useOutletContext();
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [activeCategoryObj, setActiveCategoryObj] = useState(null);
   const [activeSubcategory, setActiveSubcategory] = useState(null);
@@ -93,6 +106,14 @@ function HomePage() {
     destination: '',
   });
   const { data, loading, error, checkHealth } = useHealthCheck();
+  const {
+    wishlist,
+    recentlyViewed,
+    isWishlisted,
+    toggleWishlist,
+    recordRecentlyViewed,
+    clearRecentlyViewed,
+  } = useBuyerLists();
 
   const scrollToSection = (sectionId) => {
     setTimeout(() => {
@@ -104,12 +125,14 @@ function HomePage() {
   const handleViewProductDetails = async (product) => {
     setSelectedProduct(product);
     setRecommendationContext(product);
+    recordRecentlyViewed(product);
     if (product?.slug || product?.id) {
       try {
         const res = await fetchProductByIdApi(product.slug || product.id);
         if (res?.product) {
           setSelectedProduct(res.product);
           setRecommendationContext(res.product);
+          recordRecentlyViewed(res.product);
         }
       } catch {
         // Keep the already-loaded product object displayed cleanly
@@ -343,6 +366,8 @@ function HomePage() {
     onRequestQuote: (productName) => openQuote(productName),
     onCategoryClick: handleCategoryNameClick,
     onSupplierClick: handleOpenSupplierById,
+    selectedCurrency,
+    ratesData,
   };
 
   return (
@@ -361,6 +386,7 @@ function HomePage() {
         uploadProgress={uploadProgress}
         onClearAllSearch={handleClearAllSearch}
         onOpenQuote={() => openQuote(searchQuery)}
+        langCode={selectedLanguage?.code || 'en'}
       />
 
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6">
@@ -447,6 +473,25 @@ function HomePage() {
         <MedicalProducts {...sharedCollectionProps} />
         <ConsumerProducts {...sharedCollectionProps} />
 
+        {/* Sections 27–28: Product Wishlist & Recently Viewed Products */}
+        <BuyerDiscoveryLists
+          wishlist={wishlist}
+          recentlyViewed={recentlyViewed}
+          onViewProduct={handleViewProductDetails}
+          onRemoveWishlist={toggleWishlist}
+          onEnquireProduct={(product) =>
+            openSourcingEnquiry({ enquiryType: 'sourcing', product })
+          }
+          onClearRecent={clearRecentlyViewed}
+        />
+
+        {/* Sections 32–45 & 57–63: Trade Terms, Incoterms, Process, Conversion & FAQ */}
+        <TradeInfoAndTrustSections
+          user={user}
+          onOpenAuth={openAuth}
+          onOpenEnquiry={(enquiryType) => openSourcingEnquiry({ enquiryType })}
+        />
+
         <section
           id="trade-capabilities"
           className="scroll-mt-28 grid gap-5 md:grid-cols-3"
@@ -510,6 +555,8 @@ function HomePage() {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onRequestQuote={(productName) => openQuote(productName)}
+        isWishlisted={isWishlisted(selectedProduct)}
+        onToggleWishlist={toggleWishlist}
       />
 
       <SupplierProfile

@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { COOKIE_NAME, requireAuth } from '../middleware/auth.js';
 import { isDbConnected } from '../utils/productNormalizer.js';
+import { recordAuditEvent } from '../services/auditService.js';
 
 const router = Router();
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -58,6 +59,13 @@ router.post('/register', limit, ready, async (req, res, next) => {
   try {
     if (await User.findOne({ email })) return fail(res, 409, 'An account with this email already exists.');
     const user = await User.create({ name, email, role, passwordHash: await bcrypt.hash(password, 12) });
+    await recordAuditEvent({
+      eventType: 'auth.register',
+      user,
+      targetType: 'User',
+      targetId: user._id,
+      summary: `Registered ${user.role} account.`,
+    });
     return startSession(res, user, 201);
   } catch (error) {
     if (error.code === 11000) return fail(res, 409, 'An account with this email already exists.');
@@ -74,6 +82,13 @@ router.post('/login', limit, ready, async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return fail(res, 401, 'Wrong email or password.');
     }
+    await recordAuditEvent({
+      eventType: 'auth.login',
+      user,
+      targetType: 'User',
+      targetId: user._id,
+      summary: `Signed in (${user.role}).`,
+    });
     return startSession(res, user, 200);
   } catch (error) {
     return next(error);

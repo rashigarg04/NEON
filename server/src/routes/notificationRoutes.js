@@ -1,12 +1,21 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import Notification from '../models/Notification.js';
+import User from '../models/User.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 router.use(requireAuth);
 
 const handle = (fn) => (req, res, next) => fn(req, res).catch(next);
+
+const DEFAULT_PREFS = {
+  inAppEnquiries: true,
+  inAppOrders: true,
+  inAppMessages: true,
+  emailNotifications: false,
+  securityAlerts: true,
+};
 
 router.get(
   '/',
@@ -23,6 +32,49 @@ router.get(
       success: true,
       notifications,
       unreadCount,
+    });
+  })
+);
+
+router.get(
+  '/preferences',
+  handle(async (req, res) => {
+    const user = await User.findById(req.user._id)
+      .select('notificationPreferences')
+      .lean();
+    return res.json({
+      success: true,
+      preferences: {
+        ...DEFAULT_PREFS,
+        ...(user?.notificationPreferences || {}),
+        securityAlerts: true,
+      },
+      emailServiceConfigured: Boolean(process.env.SMTP_HOST),
+    });
+  })
+);
+
+router.patch(
+  '/preferences',
+  handle(async (req, res) => {
+    const body = req.body || {};
+    const nextPrefs = {
+      inAppEnquiries: body.inAppEnquiries !== false,
+      inAppOrders: body.inAppOrders !== false,
+      inAppMessages: body.inAppMessages !== false,
+      emailNotifications: Boolean(body.emailNotifications),
+      // Security alerts always remain enabled.
+      securityAlerts: true,
+    };
+
+    await User.findByIdAndUpdate(req.user._id, {
+      $set: { notificationPreferences: nextPrefs },
+    });
+
+    return res.json({
+      success: true,
+      preferences: nextPrefs,
+      emailServiceConfigured: Boolean(process.env.SMTP_HOST),
     });
   })
 );

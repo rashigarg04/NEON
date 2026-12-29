@@ -1,5 +1,6 @@
 import { ArrowRight, FileText, Globe2, ShieldCheck, Truck, Wallet } from 'lucide-react';
 import ProductSearch from './ProductSearch';
+import { t } from '../utils/i18n';
 
 const TRADE_HIGHLIGHTS = [
   { icon: ShieldCheck, label: 'Verified Global Suppliers' },
@@ -32,6 +33,7 @@ function HeroSection({
   uploadProgress,
   onClearAllSearch,
   onOpenQuote,
+  langCode = 'en',
 }) {
   const handleExploreClick = () => {
     const target = document.getElementById('product-discovery');
@@ -107,12 +109,12 @@ function HeroSection({
           <div className="lg:col-span-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-semibold text-neon-orange-dark shadow-2xs">
               <Globe2 className="h-3.5 w-3.5" />
-              International B2B Export &amp; Import Marketplace
+              {t(langCode, 'heroBadge')}
             </span>
 
             <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-neon-navy sm:text-5xl sm:leading-[1.12]">
-              Discover Global Products.{' '}
-              <span className="text-neon-orange">Connect Worldwide.</span>
+              {t(langCode, 'heroTitleLead')}{' '}
+              <span className="text-neon-orange">{t(langCode, 'heroTitleAccent')}</span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neon-slate sm:text-base">
@@ -127,7 +129,7 @@ function HeroSection({
                 onClick={handleExploreClick}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-neon-orange px-6 py-3 text-sm font-semibold text-white shadow-md shadow-orange-500/20 transition-colors hover:bg-neon-orange-dark"
               >
-                Explore Products
+                {t(langCode, 'exploreProducts')}
                 <ArrowRight className="h-4 w-4" />
               </button>
 
@@ -137,7 +139,7 @@ function HeroSection({
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-neon-navy/20 bg-white px-6 py-3 text-sm font-semibold text-neon-navy shadow-2xs transition-colors hover:border-neon-navy hover:bg-neon-navy hover:text-white"
               >
                 <FileText className="h-4 w-4" />
-                Request a Quote
+                {t(langCode, 'requestQuote')}
               </button>
             </div>
           </div>

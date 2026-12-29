@@ -4,8 +4,10 @@ import Order, { ORDER_STATUSES } from '../models/Order.js';
 import Enquiry from '../models/Enquiry.js';
 import Product from '../models/Product.js';
 import Supplier from '../models/Supplier.js';
+import { isValidIntlPhone } from '../models/Address.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { getSupplierOwnerId, notifyUser } from '../services/notificationService.js';
+import { recordAuditEvent } from '../services/auditService.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('buyer', 'supplier'));
@@ -114,6 +116,21 @@ router.post(
     }
 
     const shortCode = new mongoose.Types.ObjectId().toString().slice(-6).toUpperCase();
+    const rawAddr = body.shippingAddress && typeof body.shippingAddress === 'object' ? body.shippingAddress : null;
+    if (rawAddr?.phone && !isValidIntlPhone(rawAddr.phone)) {
+      return fail(res, 400, 'Enter a valid international phone number for shipping address.');
+    }
+    const shippingAddress = rawAddr
+      ? {
+          street: clean(rawAddr.street, 200),
+          city: clean(rawAddr.city, 100),
+          state: clean(rawAddr.state, 100),
+          postalCode: clean(rawAddr.postalCode, 30),
+          country: clean(rawAddr.country, 100) || destinationCountry,
+          phone: clean(rawAddr.phone, 30),
+        }
+      : undefined;
+
     const order = await Order.create({
       orderNumber: `NEON-ORD-${shortCode}`,
       buyer: req.user._id,
@@ -129,6 +146,7 @@ router.post(
       agreedUnitPrice,
       currency: clean(body.currency, 6).toUpperCase() || 'USD',
       destinationCountry,
+      shippingAddress,
       orderNotes,
       status: 'Requested',
       statusHistory: [
@@ -247,6 +265,14 @@ router.patch(
     });
 
     await order.save();
+
+    await recordAuditEvent({
+      eventType: 'order.status_updated',
+      user: req.user,
+      targetType: 'Order',
+      targetId: order._id,
+      summary: `Order ${order.orderNumber} updated to ${nextStatus}.`,
+    });
 
     const recipient =
       req.user.role === 'supplier'

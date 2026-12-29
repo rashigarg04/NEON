@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { MessageSquare } from 'lucide-react';
+import { FileSpreadsheet, MessageSquare } from 'lucide-react';
 import api from '../services/api';
 import EnquiryMessages from '../components/EnquiryMessages';
+import EnquiryQuotations from '../components/EnquiryQuotations';
 
 const box = 'rounded-xl border border-neon-border bg-white p-4 shadow-2xs';
 const field = 'rounded-lg border border-neon-border bg-white px-3 py-2 text-sm';
@@ -14,6 +15,7 @@ function EnquiryCard({ enquiry, isSupplier, currentUserId, onChange, onClearUnre
   const [reply, setReply] = useState('');
   const [busy, setBusy] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
+  const [showQuotations, setShowQuotations] = useState(false);
   const { _id, status, unreadCount = 0 } = enquiry;
 
   async function run(action) {
@@ -38,19 +40,29 @@ function EnquiryCard({ enquiry, isSupplier, currentUserId, onChange, onClearUnre
           {enquiry.productName || 'General enquiry'} ·{' '}
           <span className="capitalize text-neon-orange-dark">{status}</span>
         </h2>
-        <button
-          type="button"
-          onClick={() => setShowMessages((prev) => !prev)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neon-border bg-neon-surface px-3 py-1.5 text-xs font-semibold text-neon-navy transition-colors hover:border-neon-orange hover:text-neon-orange-dark"
-        >
-          <MessageSquare className="h-3.5 w-3.5 text-neon-orange" />
-          <span>{showMessages ? 'Hide Messages' : 'Messages'}</span>
-          {unreadCount > 0 && (
-            <span className="rounded-full bg-neon-orange px-1.5 py-0.5 text-[10px] font-bold text-white">
-              {unreadCount}
-            </span>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowQuotations((prev) => !prev)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neon-border bg-neon-surface px-3 py-1.5 text-xs font-semibold text-neon-navy transition-colors hover:border-neon-orange hover:text-neon-orange-dark"
+          >
+            <FileSpreadsheet className="h-3.5 w-3.5 text-neon-orange" />
+            <span>{showQuotations ? 'Hide Quotes' : 'Quotations'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowMessages((prev) => !prev)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neon-border bg-neon-surface px-3 py-1.5 text-xs font-semibold text-neon-navy transition-colors hover:border-neon-orange hover:text-neon-orange-dark"
+          >
+            <MessageSquare className="h-3.5 w-3.5 text-neon-orange" />
+            <span>{showMessages ? 'Hide Messages' : 'Messages'}</span>
+            {unreadCount > 0 && (
+              <span className="rounded-full bg-neon-orange px-1.5 py-0.5 text-[10px] font-bold text-white">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
       <p className="text-xs text-neon-slate">
@@ -118,6 +130,15 @@ function EnquiryCard({ enquiry, isSupplier, currentUserId, onChange, onClearUnre
         )}
         {status !== 'closed' && <button type="button" disabled={busy} className={button} onClick={() => setStatus('closed')}>Close enquiry</button>}
       </div>
+
+      {showQuotations && (
+        <EnquiryQuotations
+          enquiryId={_id}
+          defaultQty={enquiry.quantity}
+          defaultUnit={enquiry.unit}
+          isSupplier={isSupplier}
+        />
+      )}
 
       {showMessages && (
         <EnquiryMessages

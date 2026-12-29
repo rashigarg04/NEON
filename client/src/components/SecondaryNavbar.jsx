@@ -78,11 +78,11 @@ const scrollToSection = (sectionId) => {
             </button>
 
             {openMenu === 'categories' && (
-              <div className="absolute left-0 mt-2 w-[460px] rounded-2xl border border-neon-border bg-white p-4 shadow-xl">
+              <div className="absolute left-0 mt-2 w-[460px] max-w-[calc(100vw-2rem)] rounded-2xl border border-neon-border bg-white p-4 shadow-xl">
                 <p className="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-neon-slate">
                   Global B2B Trade Categories
                 </p>
-                <div className="grid grid-cols-2 gap-1">
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {PRODUCT_CATEGORIES.map((category) => (
                     <button
                       key={category}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Bookmark,
   Box,
   Building2,
   Calendar,
@@ -21,7 +22,13 @@ const AVAILABILITY_LABELS = {
   on_request: 'On Request',
 };
 
-function ProductDetailModal({ product, onClose, onRequestQuote }) {
+function ProductDetailModal({
+  product,
+  onClose,
+  onRequestQuote,
+  isWishlisted = false,
+  onToggleWishlist,
+}) {
   const [insights, setInsights] = useState(null);
   const [loadingInsights, setLoadingInsights] = useState(false);
 
@@ -153,6 +160,14 @@ function ProductDetailModal({ product, onClose, onRequestQuote }) {
               Price: <strong className="text-neon-navy">{priceText}</strong>
             </span>
           </div>
+          {product.hsCode && (
+            <div className="flex items-center gap-2 text-xs text-neon-slate">
+              <Tag className="h-4 w-4 shrink-0 text-neon-orange" />
+              <span>
+                HS Code: <strong className="text-neon-navy">{product.hsCode}</strong>
+              </span>
+            </div>
+          )}
           {product.packagingInformation && (
             <div className="flex items-start gap-2 text-xs text-neon-slate sm:col-span-2">
               <Box className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
@@ -197,7 +212,21 @@ function ProductDetailModal({ product, onClose, onRequestQuote }) {
           </p>
         )}
 
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          {onToggleWishlist && (
+            <button
+              type="button"
+              onClick={() => onToggleWishlist(product)}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
+                isWishlisted
+                  ? 'border-neon-orange bg-orange-50 text-neon-orange-dark'
+                  : 'border-neon-border text-neon-navy hover:bg-neon-muted'
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+              {isWishlisted ? 'Saved in Wishlist' : 'Save to Wishlist'}
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}

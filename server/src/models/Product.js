@@ -52,6 +52,12 @@ const productSchema = new mongoose.Schema(
       default: '',
       trim: true,
     },
+    hsCode: {
+      type: String,
+      default: '',
+      trim: true,
+      index: true,
+    },
     countryOfOrigin: {
       type: String,
       required: true,
@@ -181,6 +187,9 @@ productSchema.index({
   keywords: 'text',
   supplierName: 'text',
 });
+productSchema.index({ approvedForPublication: 1, featured: 1, createdAt: -1 });
+productSchema.index({ approvedForPublication: 1, category: 1, createdAt: -1 });
+productSchema.index({ supplierId: 1, createdAt: -1 });
 
 const Product =
   mongoose.models.Product || mongoose.model('Product', productSchema);

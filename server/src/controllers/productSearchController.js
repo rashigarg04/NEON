@@ -8,8 +8,8 @@ import { processDocumentSearch } from '../services/documentSearchService.js';
 
 export async function searchProductsController(req, res, next) {
   try {
-    const { q = '', category = '', location = '', limit = 20 } = req.query;
-    const payload = await searchProducts({ q, category, location, limit });
+    const { q = '', category = '', location = '', hsCode = '', limit = 20 } = req.query;
+    const payload = await searchProducts({ q, category, location, hsCode, limit });
 
     res.status(200).json({
       success: true,

@@ -20,6 +20,7 @@ const PRODUCT_FIELDS = [
   ['productName', 'Product name', 'text', true],
   ['description', 'Description', 'area', true],
   ['countryOfOrigin', 'Country of origin', 'text', true],
+  ['hsCode', 'HS Code (optional, e.g. 8413.70)'],
   ['minimumOrderQuantity', 'Minimum order quantity', 'number', true],
   ['minimumOrderUnit', 'Unit (for example Units or Kg)'],
   ['indicativePrice', 'Price in USD (optional)', 'number'],

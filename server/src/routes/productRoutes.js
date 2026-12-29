@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { discoverProductsController } from '../controllers/productDiscoveryController.js';
 import {
   aiSearchController,
   documentSearchController,
@@ -25,7 +26,8 @@ import {
 
 const router = Router();
 
-// Search & Discovery (Phase 3)
+// Search & Discovery (Phase 3 & Phase 14)
+router.get('/discover', discoverProductsController);
 router.get('/search', searchProductsController);
 router.get('/suggestions', getSuggestionsController);
 router.post('/ai-search', aiSearchController);

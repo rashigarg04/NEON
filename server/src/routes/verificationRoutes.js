@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import Supplier from '../models/Supplier.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import Product from '../models/Product.js';
+import { recordAuditEvent } from '../services/auditService.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -53,6 +54,13 @@ router.post('/mine', requireRole('supplier'), handle(async (req, res) => {
     verification: { registrationNumber, contactPerson, submittedAt: new Date(), reviewNote: '' },
   });
   await supplier.save();
+  await recordAuditEvent({
+    eventType: 'supplier.verification_reviewed',
+    user: req.user,
+    targetType: 'Supplier',
+    targetId: supplier._id,
+    summary: `Supplier "${supplier.companyName}" verification set to ${status}.`,
+  });
   return res.status(201).json({ success: true, supplier });
 }));
 
@@ -86,6 +94,13 @@ router.patch('/admin/:id', requireRole('admin'), handle(async (req, res) => {
   supplier.verification.reviewedAt = new Date();
   if (status === 'verified') supplier.isActive = true;
   await supplier.save();
+  await recordAuditEvent({
+    eventType: 'supplier.verification_reviewed',
+    user: req.user,
+    targetType: 'Supplier',
+    targetId: supplier._id,
+    summary: `Supplier "${supplier.companyName}" verification set to ${status}.`,
+  });
   if (status !== 'under_review') {
   await Product.updateMany(
     { supplierId: supplier._id },

@@ -24,14 +24,23 @@ function Navbar({
   onSelectDiscoveryTab,
   onOpenQuote,
   onOpenAuth,
+  selectedLanguage: controlledLanguage,
+  onSelectLanguage: onControlledSelectLanguage,
+  selectedCurrency: controlledCurrency,
+  onSelectCurrency: onControlledSelectCurrency,
 }) {
   const [selectedLocation, setSelectedLocation] = useState(
     DELIVERY_LOCATIONS[0]
   );
-  const [selectedLanguage, setSelectedLanguage] = useState(LANGUAGES[0]);
-  const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]);
+  const [localLanguage, setLocalLanguage] = useState(LANGUAGES[0]);
+  const [localCurrency, setLocalCurrency] = useState(CURRENCIES[0]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const jumpToSection = useJumpToSection();
+
+  const selectedLanguage = controlledLanguage || localLanguage;
+  const setSelectedLanguage = onControlledSelectLanguage || setLocalLanguage;
+  const selectedCurrency = controlledCurrency || localCurrency;
+  const setSelectedCurrency = onControlledSelectCurrency || setLocalCurrency;
 
 const handleMobileJump = (sectionId) => {
   setMobileMenuOpen(false);

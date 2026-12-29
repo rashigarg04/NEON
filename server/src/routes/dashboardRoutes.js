@@ -84,6 +84,7 @@ async function productFields(body = {}) {
     description: clean(body.description, 3000),
     category: clean(body.category, 100),
     countryOfOrigin: clean(body.countryOfOrigin, 80),
+    hsCode: clean(body.hsCode, 30),
     minimumOrderQuantity: Number(body.minimumOrderQuantity),
     minimumOrderUnit: clean(body.minimumOrderUnit, 30) || 'Units',
     indicativePrice: body.indicativePrice === '' || body.indicativePrice == null ? null : Number(body.indicativePrice),

@@ -1,6 +1,7 @@
 import { Building2, Calendar, Eye, FileText, MapPin, Package } from 'lucide-react';
 import ProductBadge from './ProductBadge';
 import ProductSpecifications from './ProductSpecifications';
+import { formatEstimatedConversion } from '../utils/currency';
 
 function ProductCard({
   product,
@@ -12,6 +13,8 @@ function ProductCard({
   onRequestQuote,
   onCategoryClick,
   onSupplierClick,
+  selectedCurrency,
+  ratesData,
 }) {
   const title = product.productName || product.name || 'Unnamed Product';
   const hasPrice =
@@ -22,6 +25,14 @@ function ProductCard({
     : hasPrice
       ? `${product.currency || 'USD'} ${Number(product.indicativePrice).toLocaleString()} (indicative)`
       : 'Quote on Request';
+  const estimatedConversion = hasPrice
+    ? formatEstimatedConversion({
+        amount: product.indicativePrice,
+        fromCurrency: product.currency || 'USD',
+        targetCurrency: selectedCurrency,
+        ratesData,
+      })
+    : null;
 
   const isDemo = Boolean(product.isDemoData || product.isReferenceRecord);
   const publishedDate = product.createdAt
@@ -183,6 +194,11 @@ function ProductCard({
             <span className="text-xs font-bold text-neon-navy">
               {priceText}
             </span>
+            {estimatedConversion && (
+              <span className="block text-[10px] font-medium text-neon-slate">
+                {estimatedConversion}
+              </span>
+            )}
           </div>
         </div>
 

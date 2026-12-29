@@ -9,6 +9,9 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { DELIVERY_LOCATIONS } from '../data/navigationData';
+import OrderTradeDocuments from '../components/OrderTradeDocuments';
+import OrderShipmentPanel from '../components/OrderShipmentPanel';
+import OrderCompliancePanel from '../components/OrderCompliancePanel';
 
 const ORDER_STATUSES = [
   'Requested',
@@ -48,6 +51,9 @@ function OrderCard({ order, isSupplier, onUpdateStatus }) {
     order.agreedUnitPrice != null ? String(order.agreedUnitPrice) : ''
   );
   const [busy, setBusy] = useState(false);
+  const [showDocs, setShowDocs] = useState(false);
+  const [showShipment, setShowShipment] = useState(false);
+  const [showCompliance, setShowCompliance] = useState(false);
 
   const nextStatuses = isSupplier
     ? SUPPLIER_NEXT[order.status] || []
@@ -125,6 +131,24 @@ function OrderCard({ order, isSupplier, onUpdateStatus }) {
         </p>
       )}
 
+      {order.shippingAddress && (order.shippingAddress.city || order.shippingAddress.street) && (
+        <p className="text-xs text-neon-slate">
+          Shipping Address:{' '}
+          <strong className="text-neon-navy">
+            {[
+              order.shippingAddress.street,
+              order.shippingAddress.city,
+              order.shippingAddress.state,
+              order.shippingAddress.postalCode,
+              order.shippingAddress.country,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+            {order.shippingAddress.phone ? ` · ${order.shippingAddress.phone}` : ''}
+          </strong>
+        </p>
+      )}
+
       {order.statusHistory?.length > 0 && (
         <div className="border-t border-neon-border pt-2.5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-neon-slate">
@@ -185,6 +209,41 @@ function OrderCard({ order, isSupplier, onUpdateStatus }) {
           </div>
         </div>
       )}
+
+      <div className="space-y-2 border-t border-neon-border pt-2.5">
+        <div className="flex flex-wrap gap-4">
+          <button
+            type="button"
+            onClick={() => setShowDocs((prev) => !prev)}
+            className="cursor-pointer text-xs font-semibold text-neon-orange-dark hover:underline"
+          >
+            {showDocs ? 'Hide Trade Documents' : 'Manage Trade Documents'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowShipment((prev) => !prev)}
+            className="cursor-pointer text-xs font-semibold text-neon-navy hover:underline"
+          >
+            {showShipment ? 'Hide Shipping & Logistics' : 'Shipping & Logistics'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowCompliance((prev) => !prev)}
+            className="cursor-pointer text-xs font-semibold text-neon-slate hover:underline"
+          >
+            {showCompliance ? 'Hide Compliance' : 'Customs & Compliance'}
+          </button>
+        </div>
+        {showDocs && <OrderTradeDocuments orderId={order._id} />}
+        {showShipment && (
+          <OrderShipmentPanel
+            orderId={order._id}
+            destinationCountry={order.destinationCountry}
+            isSupplier={isSupplier}
+          />
+        )}
+        {showCompliance && <OrderCompliancePanel orderId={order._id} />}
+      </div>
     </article>
   );
 }
@@ -193,6 +252,8 @@ export default function OrdersPage() {
   const { user } = useOutletContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const enquiryIdParam = searchParams.get('enquiryId') || '';
+  const priceParam = searchParams.get('price') || '';
+  const qtyParam = searchParams.get('qty') || '';
 
   const [orders, setOrders] = useState([]);
   const [statusFilter, setStatusFilter] = useState('');
@@ -209,6 +270,11 @@ export default function OrdersPage() {
     agreedUnitPrice: '',
     destinationCountry: 'United Arab Emirates',
     orderNotes: '',
+    street: '',
+    city: '',
+    state: '',
+    postalCode: '',
+    phone: '',
   });
 
   const allowed = user && user.role !== 'admin';
@@ -249,11 +315,16 @@ export default function OrdersPage() {
           const enq = res.data.enquiry;
           setEnquiryContext(enq);
           setFormData({
-            requestedQuantity: enq.quantity ? String(enq.quantity) : '1',
+            requestedQuantity: qtyParam || (enq.quantity ? String(enq.quantity) : '1'),
             unit: enq.unit || 'Units',
-            agreedUnitPrice: '',
+            agreedUnitPrice: priceParam || '',
             destinationCountry: enq.destinationMarket || 'United Arab Emirates',
             orderNotes: enq.additionalRequirements || '',
+            street: '',
+            city: '',
+            state: '',
+            postalCode: '',
+            phone: '',
           });
         }
       })
@@ -263,7 +334,7 @@ export default function OrdersPage() {
     return () => {
       cancelled = true;
     };
-  }, [enquiryIdParam, user]);
+  }, [enquiryIdParam, priceParam, qtyParam, user]);
 
   async function handleCreateOrder(event) {
     event.preventDefault();
@@ -281,6 +352,14 @@ export default function OrdersPage() {
             ? null
             : Number(formData.agreedUnitPrice),
         destinationCountry: formData.destinationCountry,
+        shippingAddress: {
+          street: formData.street,
+          city: formData.city,
+          state: formData.state,
+          postalCode: formData.postalCode,
+          country: formData.destinationCountry,
+          phone: formData.phone,
+        },
         orderNotes: formData.orderNotes,
       });
       setNotice('Order request submitted.');
@@ -411,6 +490,36 @@ export default function OrdersPage() {
                     ))}
                   </select>
                 </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-4">
+                <input
+                  type="text"
+                  placeholder="Street address"
+                  value={formData.street}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, street: e.target.value }))
+                  }
+                  className="rounded-lg border border-neon-border bg-white px-3 py-2 text-xs sm:col-span-2"
+                />
+                <input
+                  type="text"
+                  placeholder="City / State"
+                  value={formData.city}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, city: e.target.value }))
+                  }
+                  className="rounded-lg border border-neon-border bg-white px-3 py-2 text-xs"
+                />
+                <input
+                  type="text"
+                  placeholder="Postal code / Phone (+91...)"
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, phone: e.target.value }))
+                  }
+                  className="rounded-lg border border-neon-border bg-white px-3 py-2 text-xs"
+                />
               </div>
 
               <textarea

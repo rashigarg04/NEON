@@ -72,7 +72,7 @@ export function attachSuppliers(products, suppliers) {
     return {
       ...p,
       supplierCountry: s?.countryOfOperation || '',
-      supplierVerificationStatus: s?.verificationStatus || 'unverified',
+      supplierVerificationStatus: publicStatus(s),
     };
   });
 }
@@ -117,7 +117,7 @@ export function buildOptions(products) {
     originCountries: unique('countryOfOrigin'),
     supplierCountries: unique('supplierCountry'),
     availability: unique('availabilityStatus'),
-    supplierVerificationStatus: publicStatus(s),
+    verificationStatuses: unique('supplierVerificationStatus'),
     sorts: Object.keys(SORTERS),
     suggestions: [...new Set([...unique('productName'), ...unique('category'), ...unique('supplierName')])],
   };

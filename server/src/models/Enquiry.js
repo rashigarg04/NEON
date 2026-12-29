@@ -94,6 +94,11 @@ history: [{ _id: false, status: String, at: Date }],
   }
 );
 
+enquirySchema.index({ buyer: 1, createdAt: -1 });
+enquirySchema.index({ supplierId: 1, createdAt: -1 });
+enquirySchema.index({ productId: 1 });
+enquirySchema.index({ status: 1, createdAt: -1 });
+
 const Enquiry =
   mongoose.models.Enquiry || mongoose.model('Enquiry', enquirySchema);
 

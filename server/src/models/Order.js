@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { addressSchema } from './Address.js';
 
 export const ORDER_STATUSES = [
   'Requested',
@@ -118,6 +119,14 @@ const orderSchema = new mongoose.Schema(
       trim: true,
       maxlength: 100,
     },
+    shippingAddress: {
+      type: addressSchema,
+      default: undefined,
+    },
+    billingAddress: {
+      type: addressSchema,
+      default: undefined,
+    },
     orderNotes: {
       type: String,
       default: '',
@@ -137,6 +146,9 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+orderSchema.index({ buyer: 1, createdAt: -1 });
+orderSchema.index({ supplier: 1, createdAt: -1 });
 
 const Order = mongoose.models.Order || mongoose.model('Order', orderSchema);
 

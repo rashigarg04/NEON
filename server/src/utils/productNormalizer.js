@@ -46,6 +46,7 @@ export function normalizeProduct(doc) {
     productName: doc.productName || doc.name || 'Unnamed Product',
     name: doc.productName || doc.name || 'Unnamed Product',
     modelNumber: doc.modelNumber || '',
+    hsCode: doc.hsCode || '',
     description: doc.description || '',
     category: doc.category || 'Uncategorized',
     subcategory: doc.subcategory || '',
