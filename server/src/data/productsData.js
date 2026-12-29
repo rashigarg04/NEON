@@ -17,7 +17,7 @@ export const DEMO_PRODUCTS_DATA = [
       'High-capacity stainless steel centrifugal pump engineered for commercial irrigation, industrial cooling lines, and municipal water transfer.',
     category: 'Machinery, Tools & Industrial Equipment',
     subcategory: 'Industrial Pumps',
-    images: [],
+    images: ['/images/products/industrial-centrifugal-water-pump-ss304.svg'],
     technicalSpecifications: [
       { label: 'Flow Rate', value: '120 m³/h' },
       { label: 'Material', value: 'Stainless Steel 304' },
@@ -59,7 +59,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Precision automated 3-axis CNC vertical milling unit suited for industrial fabrication plants, tooling workshops, and OEM prototyping.',
     category: 'Machinery, Tools & Industrial Equipment',
     subcategory: 'CNC Machines',
-    images: [],
+    images: ['/images/products/cnc-3-axis-vertical-milling-machine.svg'],
     technicalSpecifications: [
       { label: 'Table Size', value: '1000 × 500 mm' },
       { label: 'Spindle Speed', value: '8000 RPM' },
@@ -101,7 +101,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Three-phase grid-tie photovoltaic inverter engineered for commercial rooftops, warehouse installations, and utility-scale export projects.',
     category: 'Renewable Energy & Power Equipment',
     subcategory: 'Solar Inverters',
-    images: [],
+    images: ['/images/products/commercial-grid-tie-solar-inverter-50kw.svg'],
     technicalSpecifications: [
       { label: 'Rated Output', value: '50 kW AC' },
       { label: 'Max Efficiency', value: '98.5%' },
@@ -142,7 +142,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Bulk tape-and-reel microcontroller components for industrial automation boards, telemetry controllers, and embedded hardware assemblies.',
     category: 'Electronics & Electrical Equipment',
     subcategory: 'Electronic Components',
-    images: [],
+    images: ['/images/products/surface-mount-microcontroller-reels-arm-cortex.svg'],
     technicalSpecifications: [
       { label: 'Operating Voltage', value: '1.8V – 3.6V DC' },
       { label: 'Temp Range', value: '-40°C to +85°C' },
@@ -183,7 +183,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Heavy-duty harvesting attachment suited for wheat, grain, and regional bulk farm operations with export skid crating.',
     category: 'Agriculture & Agricultural Commodities',
     subcategory: 'Farming Equipment',
-    images: [],
+    images: ['/images/products/multi-crop-tractor-harvester-attachment.svg'],
     technicalSpecifications: [
       { label: 'Cutting Width', value: '2.4 meters' },
       { label: 'Tractor Compatibility', value: '55 – 90 HP' },
@@ -224,7 +224,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Bulk export-packaged aromatic long-grain basmati rice for wholesale food distributors, hospitality suppliers, and retail importers.',
     category: 'Food, Fruits & Beverages',
     subcategory: 'Grains',
-    images: [],
+    images: ['/images/products/export-grade-long-grain-basmati-rice.jpg'],
     technicalSpecifications: [
       { label: 'Grain Length', value: '8.3 mm avg.' },
       { label: 'Moisture Content', value: '≤ 12.5%' },
@@ -266,7 +266,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Portable hospital-grade diagnostic monitor supporting ECG, SpO2, NIBP, and temperature telemetry for institutional procurement.',
     category: 'Medical, Healthcare & Pharmaceuticals',
     subcategory: 'Diagnostic Devices',
-    images: [],
+    images: ['/images/products/digital-multi-parameter-patient-monitor.svg'],
     technicalSpecifications: [
       { label: 'Display', value: '12.1-inch Color TFT' },
       { label: 'Parameters', value: 'ECG, SpO2, NIBP, TEMP' },
@@ -307,7 +307,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Low-noise ceramic brake pad assemblies designed for commercial fleet maintenance and international automotive aftermarket distribution.',
     category: 'Automobiles & Automotive Components',
     subcategory: 'Brake Systems',
-    images: [],
+    images: ['/images/products/ceramic-commercial-disc-brake-pad-set.svg'],
     technicalSpecifications: [
       { label: 'Friction Material', value: 'Low-Copper Ceramic' },
       { label: 'Max Temp Tolerance', value: '600°C' },
@@ -348,7 +348,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Full-body polyester fall-arrest safety harness with shock-absorbing twin lanyard for construction, marine, and tower maintenance teams.',
     category: 'Safety & Protective Equipment',
     subcategory: 'Fall Protection',
-    images: [],
+    images: ['/images/products/industrial-safety-harness-lanyard-kit.svg'],
     technicalSpecifications: [
       { label: 'Webbing Width', value: '45 mm High-Tenacity' },
       { label: 'Attachment Points', value: 'Dorsal & Sternal D-Rings' },
@@ -389,7 +389,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Modular selective pallet racking frames engineered for port warehouses, fulfillment centers, and bulk industrial storage.',
     category: 'Marine, Shipping & Logistics Equipment',
     subcategory: 'Warehouse Racking',
-    images: [],
+    images: ['/images/products/heavy-duty-steel-warehouse-pallet-racking.svg'],
     technicalSpecifications: [
       { label: 'Load Capacity', value: '2500 kg / beam level' },
       { label: 'Surface Finish', value: 'Powder-Coated Steel' },
@@ -430,7 +430,7 @@ export const DEMO_PRODUCTS_DATA = [
       'Powder-coated steel frame commercial office workstation with acoustic privacy divider for corporate fit-outs and wholesale furniture importers.',
     category: 'Furniture, Home & Interior Products',
     subcategory: 'Office Furniture',
-    images: [],
+    images: ['/images/products/modular-ergonomic-office-workstation-desk.svg'],
     technicalSpecifications: [
       { label: 'Dimensions', value: '1400 × 700 × 750 mm' },
       { label: 'Frame Material', value: 'Cold-Rolled Steel' },
@@ -471,7 +471,7 @@ export const DEMO_PRODUCTS_DATA = [
       '220 GSM breathable pique cotton garments tailored for corporate uniforms, promotional wholesale, and international apparel retail.',
     category: 'Textiles, Apparel & Garments',
     subcategory: 'Ready-Made Garments',
-    images: [],
+    images: ['/images/products/100-combed-cotton-corporate-polo-shirts.svg'],
     technicalSpecifications: [
       { label: 'Fabric Weight', value: '220 GSM Pique Cotton' },
       { label: 'Size Assortment', value: 'S to XXL' },
